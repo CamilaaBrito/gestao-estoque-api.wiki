@@ -107,17 +107,20 @@
 
 ## 4. Missões de Teste Exploratório
 
-### Missão 1: Explorar regras de preço
-Investigar como a API valida e processa o campo `unit_price`.
+### Missão 1: 
+**Explore** o cadastro de item
+**com** as heurísticas de teste de strings da Elisabeth Hendrickson
+**para descobrir** como o sistema lida com diferentes tipos de entradas de texto e identificar falhas de validação, inconsistências e possíveis vulnerabilidades.
 
-### Missão 2: Explorar consistência de saldo
-Validar consistência após múltiplas operações.
+### Missão 2:
+**Explore** a validação de datas de validade na API
+**com** a abordagem contrária, testando cenários que o sistema não deveria aceitar (datas inválidas, relações incoerentes e valores fora do domínio permitido)
+**para** descobrir falhas de validação, ausência de regras no backend e respostas incorretas da API.
 
-### Missão 3: Explorar validação de datas
-Investigar comportamento com datas inválidas.
-
-### Missão 4: Explorar autenticação e segurança
-Testar tokens inválidos, expirados e acessos não autorizados.
+### Missão 3: 
+**Explore** consistência de saldo 
+**Com** sequências de entradas, saídas, operações concorrentes e variações de valores (usando heurísticas do Explore It! como combinação de ações, repetição e estados do sistema)
+**Para descobrir** se há inconsistências após múltiplas operações no cálculo do saldo, falhas de atualização e riscos de integridade dos dados.
 
 ---
 
@@ -158,7 +161,7 @@ Ferramentas:
 | Item sem preço      | Negativo | QA         | Concluído |
 | Item com validade   | Positivo | QA         | Concluído |
 | Credenciais válidas | Positivo | QA         | Concluído |
-| Token expirado      | Negativo | QA         | Pendente  |
+| Token expirado      | Negativo | QA         | Concluído |
 
 ---
 
