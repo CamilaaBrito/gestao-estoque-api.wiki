@@ -2,7 +2,7 @@
 
 | Código  | Descrição                                 | Esforço |
 | ------- | ----------------------------------------- | ------- |
-| EPIC-01 | Gestão de estoque (itens + movimentações) | médio   |
+| EPIC-01 | Gestão de estoque (autenticação + itens + movimentações) | médio   |
 
 ---
 
