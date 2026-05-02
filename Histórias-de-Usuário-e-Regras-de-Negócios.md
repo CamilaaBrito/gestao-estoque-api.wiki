@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><!-- obsidian --><p>**Gestão de Estoque API**</p>
+<!--StartFragment--><!-- obsidian --><h2>Gestão de Estoque API</h2>
 <h3 data-heading="**US-001: Autenticação de Usuário**"><strong>US-001: Autenticação de Usuário</strong></h3>
 <p>Descrição:<br>
 <strong>Como</strong> operador de estoque  <br>
