@@ -108,8 +108,10 @@
 ## 4. Missões de Teste Exploratório
 
 ### Missão 1: 
-**Explore** o cadastro de item
-**com** as heurísticas de teste de strings da Elisabeth Hendrickson
+**Explore** o cadastro de item  
+
+**com** as heurísticas de teste de strings da Elisabeth Hendrickson  
+
 **para descobrir** como o sistema lida com diferentes tipos de entradas de texto e identificar falhas de validação, inconsistências e possíveis vulnerabilidades.
 
 ### Missão 2:
