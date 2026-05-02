@@ -81,14 +81,14 @@
 
 ### US-06: Visualizar Alertas de Estoque
 
-| ID    | Condição                                                                  | Resultado Esperado                          | Camada |
-|-------|------------------------------------------------------------------------- -|---------------------------------------------|--------|
-| CT-23 | Item com `total_quantity` ≤ `min_estoque`                                 | Retorna alerta LOW_ESTOQUE                  | API    |
-| CT-24 | Item com validade dentro do `expiry_lead_time`                            | Retorna alerta EXPIRING_SOON                | API    |
-| CT-25 | Item com múltiplas condições (estoque baixo + vencimento próximo)         | Retorna ambos alertas aplicáveis            | API    |
-| CT-26 | Filtrar alertas por tipo LOW_ESTOQUE                                      | Retorna apenas itens com alerta LOW_ESTOQUE | API    |
-| CT-27 | Filtrar alertas por tipo EXPIRING_SOON                                    | Retorna apenas itens com alerta EXPIRING_SOON | API |
-| CT-28 | Filtrar alertas por tipo ALL                                              | Retorna todos os itens com seus alertas     | API    |
+| ID     | Condição                                                                 | Resultado Esperado                          | Camada |
+|------- |-------------------------------------------------------------------------|---------------------------------------------|--------|
+| CT-23  | Item com `total_quantity` ≤ `min_estoque`                               | Retorna alerta LOW_ESTOQUE                  | API    |
+| CT-24  | Item com validade dentro do `expiry_lead_time`                          | Retorna alerta EXPIRING_SOON                | API    |
+| CT-25  | Item com múltiplas condições (estoque baixo + vencimento próximo)       | Retorna ambos alertas aplicáveis            | API    |
+| CT-26  | Filtrar alertas por tipo LOW_ESTOQUE                                    | Retorna apenas itens com alerta LOW_ESTOQUE | API    |
+| CT-27  | Filtrar alertas por tipo EXPIRING_SOON                                  | Retorna apenas itens com alerta EXPIRING_SOON | API |
+| CT-28  | Filtrar alertas por tipo ALL                                            | Retorna todos os itens com seus alertas     | API    |
 
 ---
 
