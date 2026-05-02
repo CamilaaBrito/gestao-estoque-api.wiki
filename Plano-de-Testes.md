@@ -87,7 +87,7 @@
 | CT-24 | Item com validade dentro do `expiry_lead_time`                          | Retorna alerta EXPIRING_SOON                | API    |
 | CT-25 | Item com múltiplas condições (estoque baixo + vencimento próximo)       | Retorna ambos alertas aplicáveis            | API    |
 | CT-26 | Filtrar alertas por tipo LOW_ESTOQUE                                    | Retorna apenas itens com alerta LOW_ESTOQUE | API    |
-| CT-27 | Filtrar alertas por tipo EXPIRING_SOON                                  | Retorna apenas itens com alerta EXPIRING_SOON | API |
+| CT-27 | Filtrar alertas por tipo EXPIRING_SOON                                  | Retorna apenas itens com alerta EXPIRING_SOON | API    |
 | CT-28 | Filtrar alertas por tipo ALL                                            | Retorna todos os itens com seus alertas     | API    |
 
 ---
@@ -130,10 +130,10 @@ Ferramentas:
 | ID    | Condição                                      | Resultado Esperado      | Camada |
 |-------|----------------------------------------------|------------------------|--------|
 | AT-00 | Login válido                                 | 200 OK + token         | API    |
-| AT-01 | Criar item válido                           | 201 Created            | API    |
-| AT-02 | Criar INPUT válido                          | 201 Created            | API    |
-| AT-03 | Criar USAGE válido                          | 201 Created            | API    |
-| AT-04 | USAGE com saldo insuficiente                | 400 Bad Request        | API    |
+| AT-01 | Criar item válido                            | 201 Created            | API    |
+| AT-02 | Criar INPUT válido                           | 201 Created            | API    |
+| AT-03 | Criar USAGE válido                           | 201 Created            | API    |
+| AT-04 | USAGE com saldo insuficiente                 | 400 Bad Request        | API    |
 
 ---
 
