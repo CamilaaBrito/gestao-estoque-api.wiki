@@ -10,17 +10,18 @@
 
 | Código | Descrição                                      | Esforço |
 |--------|-----------------------------------------------|--------|
-| US-00  | Autenticação de usuário (login)               | fácil |
-| US-01  | Criar item com controle de estoque            | fácil |
-| US-02  | Registrar entrada de estoque (INPUT)          | médio |
-| US-03  | Registrar saída de estoque (USAGE)            | médio |
-| US-04  | Consultar histórico de movimentações          | fácil |
+| US-01  | Autenticação de usuário (login)               | fácil |
+| US-02  | Cadastrar Novo Item de Estoque                | fácil |
+| US-03  | Registrar entrada de estoque (INPUT)          | médio |
+| US-04  | Registrar saída de estoque (USAGE)            | médio |
+| US-05  | Consultar histórico de movimentações          | fácil |
+| US-06  | Visualizar alertas de estoque                 | médio |
 
 ---
 
 ## 3. Condições de Teste e Camadas
 
-### US-00: Autenticação de Usuário
+### US-01: Autenticação de Usuário
 
 | ID    | Condição                                           | Resultado Esperado                          | Camada |
 |-------|--------------------------------------------------|---------------------------------------------|--------|
@@ -34,7 +35,7 @@
 
 ---
 
-### US-01: Criar item
+### US-02: Criar item
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
@@ -45,7 +46,7 @@
 
 ---
 
-### US-02: Registrar INPUT
+### US-03: Registrar INPUT
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
@@ -57,7 +58,7 @@
 
 ---
 
-### US-03: Registrar USAGE
+### US-04: Registrar USAGE
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
@@ -68,13 +69,26 @@
 
 ---
 
-### US-04: Histórico de movimentações
+### US-05: Histórico de movimentações
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
 | CT-20 | Consultar histórico existente                | Lista retornada                | API    |
 | CT-21 | Consultar item inexistente                  | Erro ITEM_NOT_FOUND            | API    |
 | CT-22 | Ordenação por data                          | Ordenação correta              | API    |
+
+---
+
+### US-06: Visualizar Alertas de Estoque
+
+| ID    | Condição                                                                 | Resultado Esperado                          | Camada |
+|-------|-------------------------------------------------------------------------|---------------------------------------------|--------|
+| CT-23 | Item com `total_quantity` ≤ `min_estoque`                               | Retorna alerta LOW_ESTOQUE                  | API    |
+| CT-24 | Item com validade dentro do `expiry_lead_time`                          | Retorna alerta EXPIRING_SOON                | API    |
+| CT-25 | Item com múltiplas condições (estoque baixo + vencimento próximo)       | Retorna ambos alertas aplicáveis            | API    |
+| CT-26 | Filtrar alertas por tipo LOW_ESTOQUE                                    | Retorna apenas itens com alerta LOW_ESTOQUE | API    |
+| CT-27 | Filtrar alertas por tipo EXPIRING_SOON                                  | Retorna apenas itens com alerta EXPIRING_SOON | API |
+| CT-28 | Filtrar alertas por tipo ALL                                            | Retorna todos os itens com seus alertas     | API    |
 
 ---
 
@@ -142,11 +156,5 @@ Ferramentas:
 | BUG-01  | Ao informar valor negativo para `unit_price` (ex: -5.5), a API retorna erro 400, porém o code/message indicam erro de formato decimal. Retorno atual: INVALID_DECIMAL / "unit_price deve ser um decimal válido com ate 2 casas". Esperado: INVALID_UNIT_PRICE / "unit_price não pode ser negativo". | API |
 | BUG-02  | Ao informar valor negativo para `min_estoque`, retorna INVALID_DECIMAL / "min_estoque deve ser um decimal válido com ate 3 casas". Esperado: INVALID_MIN_STOCK / "min_estoque deve ser maior ou igual a 0". | API |
 | BUG-03  | O sistema permite o cadastro de itens com o campo name excedendo 256 caracteres, sem validação de tamanho. Pode causar inconsistências de dados e possíveis problemas de exibição ou armazenamento. | API |
-
-
-
-
-
-
 
 ---
