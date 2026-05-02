@@ -11,12 +11,12 @@
 | Código | Descrição                                      | Esforço |
 |--------|-----------------------------------------------|--------|
 | US-01  | Autenticação de usuário (login)               | fácil |
-| US-02  | Cadastrar Novo Item de Estoque                | fácil |
+| US-02  | Cadastrar Novo Item de Estoque                | médio |
 | US-03  | Listar Itens de Estoque                      | fácil |
 | US-04  | Registrar entrada de estoque (INPUT)          | médio |
 | US-05  | Registrar saída de estoque (USAGE)            | médio |
 | US-06  | Consultar histórico de movimentações          | fácil |
-| US-07  | Visualizar alertas de estoque                 | médio |
+| US-07  | Visualizar alertas de estoque                 | facil |
 
 ---
 
@@ -57,7 +57,7 @@
 
 ---
 
-### US-04: Registrar INPUT
+### US-04: Registrar entrada de estoque (INPUT)
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
@@ -69,7 +69,7 @@
 
 ---
 
-### US-05: Registrar USAGE
+### US-05: Registrar saída de estoque (USAGE)
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
@@ -80,7 +80,7 @@
 
 ---
 
-### US-06: Histórico de movimentações
+### US-06: Consultar histórico de movimentações
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
