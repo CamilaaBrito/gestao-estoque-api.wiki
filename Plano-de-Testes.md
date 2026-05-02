@@ -12,10 +12,11 @@
 |--------|-----------------------------------------------|--------|
 | US-01  | Autenticação de usuário (login)               | fácil |
 | US-02  | Cadastrar Novo Item de Estoque                | fácil |
-| US-03  | Registrar entrada de estoque (INPUT)          | médio |
-| US-04  | Registrar saída de estoque (USAGE)            | médio |
-| US-05  | Consultar histórico de movimentações          | fácil |
-| US-06  | Visualizar alertas de estoque                 | médio |
+| US-03  | Listar Itens de Estoque                      | fácil |
+| US-04  | Registrar entrada de estoque (INPUT)          | médio |
+| US-05  | Registrar saída de estoque (USAGE)            | médio |
+| US-06  | Consultar histórico de movimentações          | fácil |
+| US-07  | Visualizar alertas de estoque                 | médio |
 
 ---
 
@@ -46,49 +47,61 @@
 
 ---
 
-### US-03: Registrar INPUT
+### US-03: Listar Itens de Estoque
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
-| CT-11 | Criar INPUT com dados válidos                | Movimentação criada            | API    |
-| CT-12 | INPUT sem `unit_price`                       | Erro UNIT_PRICE_REQUIRED       | API    |
-| CT-13 | INPUT com data no passado                    | Erro EXPIRY_DATE_IN_THE_PAST   | API    |
-| CT-14 | INPUT atualiza saldo corretamente            | balance_after incrementado     | API    |
-| CT-15 | INPUT exige campo unit_price obrigatório     | Erro UNIT_PRICE_REQUIRED       | API    |
+| CT-11 | Listar itens sem filtros                     | Retorna lista paginada (20 itens por página) | API |
+| CT-12 | Filtrar itens por nome (case-insensitive)    | Retorna itens correspondentes  | API |
+| CT-13 | Filtrar itens por status (ativo/inativo)     | Retorna itens filtrados corretamente | API |
 
 ---
 
-### US-04: Registrar USAGE
+### US-04: Registrar INPUT
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
-| CT-16 | Criar USAGE válido                           | Movimentação criada            | API    |
-| CT-17 | USAGE com `unit_price` enviado               | Erro UNIT_PRICE_NOT_ALLOWED    | API    |
-| CT-18 | USAGE maior que saldo                        | Erro INSUFFICIENT_BALANCE      | API    |
-| CT-19 | USAGE reduz saldo corretamente               | balance_after decrementado     | API    |
+| CT-14 | Criar INPUT com dados válidos                | Movimentação criada            | API    |
+| CT-15 | INPUT sem `unit_price`                       | Erro UNIT_PRICE_REQUIRED       | API    |
+| CT-16 | INPUT com data no passado                    | Erro EXPIRY_DATE_IN_THE_PAST   | API    |
+| CT-17 | INPUT atualiza saldo corretamente            | balance_after incrementado     | API    |
+| CT-18 | INPUT exige campo unit_price obrigatório     | Erro UNIT_PRICE_REQUIRED       | API    |
 
 ---
 
-### US-05: Histórico de movimentações
+### US-05: Registrar USAGE
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
-| CT-20 | Consultar histórico existente                | Lista retornada                | API    |
-| CT-21 | Consultar item inexistente                  | Erro ITEM_NOT_FOUND            | API    |
-| CT-22 | Ordenação por data                          | Ordenação correta              | API    |
+| CT-19 | Criar USAGE válido                           | Movimentação criada            | API    |
+| CT-20 | USAGE com `unit_price` enviado               | Erro UNIT_PRICE_NOT_ALLOWED    | API    |
+| CT-21 | USAGE maior que saldo                        | Erro INSUFFICIENT_BALANCE      | API    |
+| CT-22 | USAGE reduz saldo corretamente               | balance_after decrementado     | API    |
 
 ---
 
-### US-06: Visualizar Alertas de Estoque
+### US-06: Histórico de movimentações
+
+| ID    | Condição                                      | Resultado Esperado              | Camada |
+|-------|----------------------------------------------|-------------------------------|--------|
+| CT-23 | Consultar histórico existente                | Lista retornada                | API    |
+| CT-24 | Consultar item inexistente                  | Erro ITEM_NOT_FOUND            | API    |
+| CT-25 | Ordenação por data                          | Ordenação correta              | API    |
+
+---
+
+### US-07: Visualizar Alertas de Estoque
 
 | ID    | Condição                                                                 | Resultado Esperado                          | Camada |
 |-------|-------------------------------------------------------------------------|---------------------------------------------|--------|
-| CT-23 | Item com `total_quantity` ≤ `min_estoque`                               | Retorna alerta LOW_ESTOQUE                  | API    |
-| CT-24 | Item com validade dentro do `expiry_lead_time`                          | Retorna alerta EXPIRING_SOON                | API    |
-| CT-25 | Item com múltiplas condições (estoque baixo + vencimento próximo)       | Retorna ambos alertas aplicáveis            | API    |
-| CT-26 | Filtrar alertas por tipo LOW_ESTOQUE                                    | Retorna apenas itens com alerta LOW_ESTOQUE | API    |
-| CT-27 | Filtrar alertas por tipo EXPIRING_SOON                                  | Retorna apenas itens com alerta EXPIRING_SOON | API    |
-| CT-28 | Filtrar alertas por tipo ALL                                            | Retorna todos os itens com seus alertas     | API    |
+| CT-26 | Item com `total_quantity` ≤ `min_estoque`                               | Retorna alerta LOW_ESTOQUE                  | API    |
+| CT-27 | Item com validade dentro do `expiry_lead_time`                          | Retorna alerta EXPIRING_SOON                | API    |
+| CT-28 | Item com múltiplas condições (estoque baixo + vencimento próximo)       | Retorna ambos alertas aplicáveis            | API    |
+| CT-29 | Filtrar alertas por tipo LOW_ESTOQUE                                    | Retorna apenas itens com alerta LOW_ESTOQUE | API    |
+| CT-30 | Filtrar alertas por tipo EXPIRING_SOON                                  | Retorna apenas itens com alerta EXPIRING_SOON | API |
+| CT-31 | Filtrar alertas por tipo ALL                                            | Retorna todos os itens com seus alertas     | API    |
+
+---
 
 ---
 
