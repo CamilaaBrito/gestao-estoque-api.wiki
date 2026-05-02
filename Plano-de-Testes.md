@@ -2,7 +2,7 @@
 
 | Código  | Descrição                                 | Esforço |
 | ------- | ----------------------------------------- | ------- |
-| EPIC-01 | Gestão de estoque (autenticação + itens + movimentações) | médio   |
+| EPIC-01 | Gestão de estoque (itens + movimentações) | médio   |
 
 ---
 
@@ -27,15 +27,10 @@
 | CT-00 | Login com username e password válidos            | Retorna token JWT válido                    | API    |
 | CT-01 | Login sem username                               | Erro INVALID_CREDENTIALS                    | API    |
 | CT-02 | Login sem password                               | Erro INVALID_CREDENTIALS                    | API    |
-| CT-03 | Login com username inválido                      | Erro INVALID_CREDENTIALS (401)              | API    |
-| CT-04 | Login com password inválido                      | Erro INVALID_CREDENTIALS (401)              | API    |
-| CT-05 | Login com campos vazios                          | Erro INVALID_CREDENTIALS                    | API    |
-| CT-06 | Token retornado possui formato JWT válido        | Token estruturado corretamente              | API    |
-| CT-07 | Token possui expiração de 8 horas                | Exp claim válida (~8h)                      | API    |
-| CT-08 | Acesso com token válido                          | Requisição autorizada                       | API    |
-| CT-09 | Acesso com token expirado                        | Erro UNAUTHORIZED (401)                     | API    |
-| CT-10 | Acesso sem token                                 | Erro UNAUTHORIZED (401)                     | API    |
-| CT-11 | Acesso com token inválido/modificado             | Erro UNAUTHORIZED (401)                     | API    |
+| CT-03 | Login com credenciais inválidas                  | Erro INVALID_CREDENTIALS (401)              | API    |
+| CT-04 | Token retornado possui formato JWT válido        | Token estruturado corretamente              | API    |
+| CT-05 | Token possui expiração de 8 horas                | Exp claim válida (~8h)                      | API    |
+| CT-06 | Acesso com token inválido ou expirado            | Erro UNAUTHORIZED (401)                     | API    |
 
 ---
 
@@ -43,10 +38,10 @@
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
-| CT-12 | Criar item com todos os campos válidos        | Item criado com sucesso        | API    |
-| CT-13 | Criar item com `unit_price = 0`               | Item criado com sucesso        | API    |
-| CT-14 | Criar item sem `unit_price`                   | Erro UNIT_PRICE_REQUIRED       | API    |
-| CT-15 | Criar item com data inválida                  | Erro INVALID_DATE              | API    |
+| CT-07 | Criar item com todos os campos válidos        | Item criado com sucesso        | API    |
+| CT-08 | Criar item com `unit_price = 0`               | Item criado com sucesso        | API    |
+| CT-09 | Criar item sem `unit_price`                   | Erro UNIT_PRICE_REQUIRED       | API    |
+| CT-10 | Criar item com data inválida                  | Erro INVALID_DATE              | API    |
 
 ---
 
@@ -54,11 +49,11 @@
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
-| CT-16 | Criar INPUT com dados válidos                | Movimentação criada            | API    |
-| CT-17 | INPUT sem `unit_price`                       | Erro UNIT_PRICE_REQUIRED       | API    |
-| CT-18 | INPUT com data no passado                    | Erro EXPIRY_DATE_IN_THE_PAST   | API    |
-| CT-19 | INPUT atualiza saldo corretamente            | balance_after incrementado     | API    |
-| CT-20 | INPUT exige campo unit_price obrigatório     | Erro UNIT_PRICE_REQUIRED       | API    |
+| CT-11 | Criar INPUT com dados válidos                | Movimentação criada            | API    |
+| CT-12 | INPUT sem `unit_price`                       | Erro UNIT_PRICE_REQUIRED       | API    |
+| CT-13 | INPUT com data no passado                    | Erro EXPIRY_DATE_IN_THE_PAST   | API    |
+| CT-14 | INPUT atualiza saldo corretamente            | balance_after incrementado     | API    |
+| CT-15 | INPUT exige campo unit_price obrigatório     | Erro UNIT_PRICE_REQUIRED       | API    |
 
 ---
 
@@ -66,10 +61,10 @@
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
-| CT-21 | Criar USAGE válido                           | Movimentação criada            | API    |
-| CT-22 | USAGE com `unit_price` enviado               | Erro UNIT_PRICE_NOT_ALLOWED    | API    |
-| CT-23 | USAGE maior que saldo                        | Erro INSUFFICIENT_BALANCE      | API    |
-| CT-24 | USAGE reduz saldo corretamente               | balance_after decrementado     | API    |
+| CT-16 | Criar USAGE válido                           | Movimentação criada            | API    |
+| CT-17 | USAGE com `unit_price` enviado               | Erro UNIT_PRICE_NOT_ALLOWED    | API    |
+| CT-18 | USAGE maior que saldo                        | Erro INSUFFICIENT_BALANCE      | API    |
+| CT-19 | USAGE reduz saldo corretamente               | balance_after decrementado     | API    |
 
 ---
 
@@ -77,9 +72,9 @@
 
 | ID    | Condição                                      | Resultado Esperado              | Camada |
 |-------|----------------------------------------------|-------------------------------|--------|
-| CT-25 | Consultar histórico existente                | Lista retornada                | API    |
-| CT-26 | Consultar item inexistente                  | Erro ITEM_NOT_FOUND            | API    |
-| CT-27 | Ordenação por data                          | Ordenação correta              | API    |
+| CT-20 | Consultar histórico existente                | Lista retornada                | API    |
+| CT-21 | Consultar item inexistente                  | Erro ITEM_NOT_FOUND            | API    |
+| CT-22 | Ordenação por data                          | Ordenação correta              | API    |
 
 ---
 
@@ -145,6 +140,7 @@ Ferramentas:
 | ID      | Defeito | Camada |
 |---------|--------|--------|
 | BUG-01  | Ao informar valor negativo para `unit_price` (ex: -5.5), a API retorna erro 400, porém o code/message indicam erro de formato decimal. Retorno atual: INVALID_DECIMAL / "unit_price deve ser um decimal válido com ate 2 casas". Esperado: INVALID_UNIT_PRICE / "unit_price não pode ser negativo". | API |
-| BUG-02  | Ao informar valor negativo para `min_estoque`, retorna INVALID_DECIMAL / "min_estoque deve ser um decimal válido com ate 3 casas". Esperado: INVALID_MIN_STOCK / "min_estoque deve ser maior ou igual a 0". | API |
+| BUG-02  | Sistema permite criar item com prazo de validade zero, podendo comprometer alertas de vencimento. | API |
+| BUG-03  | Ao informar valor negativo para `min_estoque`, retorna INVALID_DECIMAL / "min_estoque deve ser um decimal válido com ate 3 casas". Esperado: INVALID_MIN_STOCK / "min_estoque deve ser maior ou igual a 0". | API |
 
 ---
