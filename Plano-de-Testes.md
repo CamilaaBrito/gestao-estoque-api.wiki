@@ -119,7 +119,7 @@
 
 ### Missão 3: 
 **Explore** consistência de saldo  
-**Com** sequências de entradas, saídas, operações concorrentes e variações de valores (usando heurísticas do Explore It! como combinação de ações, repetição e estados do sistema)  
+**Com** sequências de entradas, saídas, operações concorrentes e variações de valores 
 **Para descobrir** se há inconsistências após múltiplas operações no cálculo do saldo, falhas de atualização e riscos de integridade dos dados.
 
 ---
