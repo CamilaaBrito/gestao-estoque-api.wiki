@@ -8,9 +8,9 @@
 ---
 
 ### 1. Test Charter
-**Explore:** O endpoint de cadastro de itens da API  
-**Com:** As heurísticas de teste de strings de Elisabeth Hendrickson (caracteres especiais, limites de contorno, espaços e injeção)  
-**Para descobrir:** Falhas de validação de entrada, falta de sanitização, inconsistências de esquema e possíveis vulnerabilidades de segurança (SQLi, XSS, DoS).
+**Explore** O endpoint de cadastro de itens da API  
+**Com** As heurísticas de teste de strings de Elisabeth Hendrickson (caracteres especiais, limites de contorno, espaços e injeção)  
+**Para descobrir** Falhas de validação de entrada, falta de sanitização, inconsistências de esquema e possíveis vulnerabilidades de segurança (SQLi, XSS, DoS).
 
 **Tamanho da Sessão:** 30 minutos
 
