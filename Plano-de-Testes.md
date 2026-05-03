@@ -112,15 +112,6 @@
 **Com** as heurísticas de teste de strings da Elisabeth Hendrickson  
 **Para descobrir** como o sistema lida com diferentes tipos de entradas de texto e identificar falhas de validação, inconsistências e possíveis vulnerabilidades.
 
-### Missão 2:
-**Explore** a validação de datas de validade na API  
-**Com** a abordagem contrária, testando cenários que o sistema não deveria aceitar (datas inválidas, relações incoerentes e valores fora do domínio permitido)  
-**Para descobrir** falhas de validação, ausência de regras no backend e respostas incorretas da API.
-
-### Missão 3: 
-**Explore** consistência de saldo  
-**Com** sequências de entradas, saídas, operações concorrentes e variações de valores   
-**Para descobrir** se há inconsistências após múltiplas operações no cálculo do saldo, falhas de atualização e riscos de integridade dos dados.
 
 ---
 
