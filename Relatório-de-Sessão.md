@@ -17,7 +17,7 @@
 ---
 
 ### 2. Notas da Sessão
-*   **(I) Configuração:** Utilizado Postman para disparar requisições JSON. O banco de dados atual opera em memória com objeto Json puro em memória RAM.
+*   **(I) Configuração:** Utilizado Postman para disparar requisições JSON. O banco de dados atual opera em memória com objeto JSON puro em memória RAM.
 *   **(I) Validação:** Testada a inserção de strings com 1.000+ caracteres e caracteres especiais de controle HTML (ex: `<script>`). A API não barrou nenhuma entrada.
 *   **(R) Risco de Disponibilidade (DoS):** A ausência de limites no tamanho das strings pode permitir ataques de exaustão de memória (Heap Space), especialmente sensível em bancos em memória.
 
