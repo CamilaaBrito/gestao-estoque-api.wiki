@@ -1,7 +1,7 @@
 # Relatório de Testes de Performance da API de Gestão de Estoque
 
-## 1. Resumo Executivo (Sumário)
-**Status Geral dos Testes:** **Aprovado com ressalvas de escalabilidade.**
+## 1. Resumo Executivo
+**Status Geral dos Testes:** Aprovado com ressalvas de escalabilidade.
 
 **Principais Descobertas:** 
 A API comportou-se de forma exemplar sob carga constante e crescente (Carga e Estresse), processando requisições com latências muito baixas (P90 na casa dos 13ms a 15ms) e com **0% de taxa de erros**. No entanto, durante o **Spike Test** (Pico de 150 VUs simultâneos instantâneos), a latência P90 degradou abruptamente saltando de ~13ms para **148ms**, ou seja, um aumento de 10x na lentidão percebida.
